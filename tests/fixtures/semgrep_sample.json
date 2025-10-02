@@ -1,0 +1,66 @@
+{
+  "version": "1.0.0",
+  "results": [
+    {
+      "check_id": "python.flask.security.xss.reflected-xss",
+      "path": "app/app.py",
+      "start": {
+        "line": 12,
+        "col": 12
+      },
+      "end": {
+        "line": 12,
+        "col": 15
+      },
+      "extra": {
+        "message": "Reflected XSS vulnerability: user input is directly reflected in response without sanitization",
+        "severity": "ERROR",
+        "metadata": {
+          "cwe": ["CWE-79"],
+          "owasp": "A03:2021 – Injection"
+        }
+      }
+    },
+    {
+      "check_id": "python.flask.security.headers.missing-security-headers",
+      "path": "app/app.py",
+      "start": {
+        "line": 18,
+        "col": 1
+      },
+      "end": {
+        "line": 20,
+        "col": 1
+      },
+      "extra": {
+        "message": "Missing security headers: X-Content-Type-Options, X-Frame-Options, X-XSS-Protection",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": ["CWE-693"],
+          "owasp": "A05:2021 – Security Misconfiguration"
+        }
+      }
+    },
+    {
+      "check_id": "python.flask.security.debug-mode",
+      "path": "app/app.py",
+      "start": {
+        "line": 25,
+        "col": 5
+      },
+      "end": {
+        "line": 25,
+        "col": 15
+      },
+      "extra": {
+        "message": "Debug mode enabled in production: app.run(debug=True)",
+        "severity": "WARNING",
+        "metadata": {
+          "cwe": ["CWE-489"],
+          "owasp": "A05:2021 – Security Misconfiguration"
+        }
+      }
+    }
+  ]
+}
+

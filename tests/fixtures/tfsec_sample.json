@@ -1,0 +1,74 @@
+{
+  "results": [
+    {
+      "rule_id": "aws-s3-enable-bucket-encryption",
+      "long_id": "aws-s3-enable-bucket-encryption",
+      "rule_description": "S3 Bucket should have encryption enabled",
+      "rule_provider": "aws",
+      "rule_service": "s3",
+      "impact": "The S3 bucket objects could be read if compromised",
+      "resolution": "Configure bucket encryption",
+      "links": [
+        "https://aquasecurity.github.io/tfsec/v1.28.1/checks/aws/s3/enable-bucket-encryption/"
+      ],
+      "description": "S3 bucket does not have encryption enabled",
+      "severity": "HIGH",
+      "warning": false,
+      "status": 0,
+      "resource": "aws_s3_bucket.public_data",
+      "location": {
+        "filename": "iac/main.tf",
+        "start_line": 12,
+        "end_line": 15
+      },
+      "cwe_id": "CWE-311"
+    },
+    {
+      "rule_id": "aws-s3-block-public-acls",
+      "long_id": "aws-s3-block-public-acls",
+      "rule_description": "S3 bucket should block public ACLs",
+      "rule_provider": "aws",
+      "rule_service": "s3",
+      "impact": "Public ACLs on buckets will cause objects to be publicly accessible",
+      "resolution": "Configure bucket to block public ACLs",
+      "links": [
+        "https://aquasecurity.github.io/tfsec/v1.28.1/checks/aws/s3/block-public-acls/"
+      ],
+      "description": "S3 bucket has public ACLs enabled",
+      "severity": "CRITICAL",
+      "warning": false,
+      "status": 0,
+      "resource": "aws_s3_bucket_acl.public_data_acl",
+      "location": {
+        "filename": "iac/main.tf",
+        "start_line": 17,
+        "end_line": 20
+      },
+      "cwe_id": "CWE-284"
+    },
+    {
+      "rule_id": "aws-ec2-no-public-ingress-sgr",
+      "long_id": "aws-ec2-no-public-ingress-sgr",
+      "rule_description": "Security group should not allow public ingress",
+      "rule_provider": "aws",
+      "rule_service": "ec2",
+      "impact": "Your port exposed to the internet",
+      "resolution": "Set a more restrictive cidr range",
+      "links": [
+        "https://aquasecurity.github.io/tfsec/v1.28.1/checks/aws/ec2/no-public-ingress-sgr/"
+      ],
+      "description": "Security group allows public ingress from 0.0.0.0/0",
+      "severity": "HIGH",
+      "warning": false,
+      "status": 0,
+      "resource": "aws_security_group.web_server",
+      "location": {
+        "filename": "iac/main.tf",
+        "start_line": 25,
+        "end_line": 35
+      },
+      "cwe_id": "CWE-284"
+    }
+  ]
+}
+

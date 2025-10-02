@@ -1,0 +1,4 @@
+# Core dependencies for the security aggregator
+openai>=1.0.0
+flask>=2.3.0
+
